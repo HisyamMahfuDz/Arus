@@ -23,6 +23,11 @@ Klik tombol **Deploy to Cloudflare** di atas. Cloudflare akan menyalin repo ini 
 GitHub kamu, lalu men-deploy-nya sebagai Worker di akun Cloudflare kamu. Setelah selesai,
 panelmu ada di `https://arus.<subdomain-kamu>.workers.dev/sub`.
 
+> [!WARNING]
+> **Kena "Error 1101" setelah deploy pertama?** Itu kekhasan state worker baru di sisi
+> Cloudflare, bukan cacat kode. Hapus worker-nya lalu deploy ulang dari nol — biasanya
+> langsung normal. Detailnya di [Troubleshooting](#troubleshooting).
+
 ## Install manual
 
 ### Cara 1 — Wrangler (CLI)
