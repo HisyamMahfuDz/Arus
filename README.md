@@ -140,6 +140,14 @@ negara seperti `/ID` atau `/SG` (worker memilih satu proxy acak dari negara itu)
 - Daftar proxy publik berubah seiring waktu; proxy yang mati bisa dibersihkan dengan
   mengetes endpoint `/check?target=IP:PORT` lalu menghapus barisnya dari `proxyList.txt`.
 
+## Troubleshooting
+
+- **Error 1101 setelah deploy pertama.** Kadang worker yang baru pertama kali dibuat
+  menampilkan "Error 1101 — Worker threw exception" di semua rute, padahal kodenya
+  benar. Ini kekhasan state worker di sisi Cloudflare, bukan cacat kode. Perbaikannya:
+  hapus worker-nya (`npx wrangler delete <nama-worker>` atau lewat dashboard), lalu
+  deploy ulang dari nol — biasanya langsung normal.
+
 ## Kredit
 
 Arus berbasis **[Nautica](https://github.com/FoolVPN-ID/Nautica)** oleh **FoolVPN-ID**
