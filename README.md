@@ -144,6 +144,42 @@ negara seperti `/ID` atau `/SG` (worker memilih satu proxy acak dari negara itu)
   pakai sebagai patokan memilih akun saja.
 - Daftar proxy publik berubah seiring waktu; proxy yang mati bisa dibersihkan dengan
   mengetes endpoint `/check?target=IP:PORT` lalu menghapus barisnya dari `proxyList.txt`.
+  Repo ini juga punya workflow **Bersihkan daftar proxy**
+  (`.github/workflows/clean-proxy-list.yml`) yang tiap Senin mengetes semua proxy dari
+  GitHub Actions dan membuang yang mati dua kali tes — fork kamu ikut bersih otomatis.
+  Bisa juga dijalankan manual lewat tab Actions → *Bersihkan daftar proxy* → *Run workflow*.
+- Badge **ISP** di kartu panel berarti organisasi proxy terdeteksi ISP/telekomunikasi
+  dari namanya (heuristik nama organisasi, bukan verifikasi jenis IP). Filter
+  **ISP saja** di panel menyaring kartu berbadge itu. Urutan **Tercepat** mengurutkan
+  kartu dari hasil cek ping terkecil — tekan *Cek semua* dulu.
+
+## Panduan setting klien
+
+Berlaku umum untuk XrayNG/v2rayNG, DarkTunnel, Kentang Clash (Clash), dan klien
+VLESS/Trojan/Shadowsocks lain. Nama menu tiap aplikasi beda-beda; cari istilah yang mirip.
+
+1. **Mux MATI** (wajib). Worker tidak mendukung mux. Di pengaturan klien matikan
+   "Enable Mux" / set mux concurrency 0. Kalau nyala, koneksi putus dengan status EOF.
+2. **Split routing** — situs Indonesia & jaringan lokal langsung (direct), luar negeri
+   lewat proxy. Bila klien mendukung aturan routing:
+   - `geoip:private` → direct (LAN tidak masuk tunnel),
+   - kategori Indonesia (mis. `geosite:category-id` / aturan negara ID di klien kamu) → direct,
+   - sisanya → proxy.
+   Hasilnya: aplikasi lokal tetap cepat, yang diblokir/dibatasi wilayah tetap lewat proxy.
+3. **DNS anti-bocor.** Pakai DNS-over-HTTPS di dalam klien, misalnya
+   `https://1.1.1.1/dns-query`, dan aktifkan opsi pencegahan bocor DNS/IPv6 bila ada
+   (istilahnya beda-beda: *DNS leak protection*, *block IPv6*, *fake DNS*). Tanpa ini,
+   query DNS bisa lolos di luar tunnel walau trafiknya lewat proxy.
+4. **TLS fingerprint (uTLS).** Bila klien menyediakan pilihan fingerprint, pilih
+   **Chrome** supaya handshake TLS menyerupai browser biasa.
+5. **Fragment / ECH.** Bila jaringanmu menyaring SNI (koneksi TLS ke worker sering
+   gagal/reset padahal akun lain jalan), coba aktifkan **fragment** atau **ECH** bila
+   klien mendukungnya. Ini opsional — matikan lagi kalau malah bikin lambat.
+6. **IP diblokir layanan?** Proxy publik dipakai banyak orang; sebagian layanan
+   menolak IP datacenter/proxy. Ganti akun atau negara lain dari panel (SG/ID/JP
+   biasanya paling enak dari Indonesia), atau saring badge **ISP** untuk peluang
+   lolos yang lebih besar. Akun yang kemarin jalan bisa saja hari ini ditolak —
+   itu normal untuk proxy publik.
 
 ## Troubleshooting
 
